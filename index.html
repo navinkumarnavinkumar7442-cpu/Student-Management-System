@@ -3,306 +3,1119 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EduPro | Student Management System</title>
+<title>EduPro | Navin Kumar - Student Management System</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f1f5f9;color:#172033}
-header{background:#172554;color:white;padding:22px 5%;display:flex;justify-content:space-between;align-items:center}
-header h2{font-size:24px}
-header p{font-size:12px;color:#c7d2fe;margin-top:5px}
-button{cursor:pointer;border:0;border-radius:7px;padding:11px 15px;font-weight:bold}
-.primary{background:#4f46e5;color:white}
-.danger{background:#fee2e2;color:#b91c1c}
-.secondary{background:#e0e7ff;color:#3730a3}
-.container{max-width:1200px;margin:auto;padding:25px}
-.hero{background:linear-gradient(110deg,#4338ca,#6366f1);color:white;padding:30px;border-radius:14px;margin-bottom:22px}
-.hero h1{font-size:27px;margin-bottom:9px}
-.hero p{color:#e0e7ff}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:22px}
-.card,.panel{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 15px #00000009}
-.card p{color:#64748b;font-size:13px}
-.card h2{font-size:30px;color:#4338ca;margin-top:12px}
-.panel{margin-bottom:22px}
-.panel h3{margin-bottom:18px}
-.form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-input,select{width:100%;padding:12px;border:1px solid #dbe2ed;border-radius:7px;outline:none;background:white}
-input:focus,select:focus{border-color:#4f46e5}
-.full{grid-column:1/-1}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
-.toolbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:17px}
-.toolbar input{max-width:280px}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:650px}
-th,td{padding:14px 10px;border-bottom:1px solid #e2e8f0;text-align:left;font-size:13px}
-th{background:#f8fafc;color:#64748b}
-.badge{padding:6px 9px;border-radius:20px;font-size:11px;background:#dcfce7;color:#15803d}
-.empty{text-align:center;padding:25px;color:#64748b}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-.tabs button{background:white;color:#334155}
-.tabs button.active{background:#4338ca;color:white}
-.section{display:none}
-.section.active{display:block}
-footer{text-align:center;color:#64748b;padding:20px;font-size:12px}
-@media(max-width:750px){
-.stats{grid-template-columns:repeat(2,1fr)}
-.container{padding:14px}
-.form{grid-template-columns:1fr}
-.full{grid-column:auto}
-.hero h1{font-size:21px}
-header{padding:18px}
+:root {
+  --primary: #4338ca;
+  --secondary: #6366f1;
+  --dark: #172554;
+  --text: #172033;
+  --muted: #64748b;
+  --bg: #f1f5f9;
+  --white: #ffffff;
+  --border: #e2e8f0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ADMIN PROFILE */
+
+.admin-box {
+  background: linear-gradient(120deg, #172554, #3730a3, #6366f1);
+  color: white;
+  padding: 30px 7%;
+}
+
+.admin-content {
+  max-width: 1250px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.admin-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.admin-avatar {
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  background: #ffffff25;
+  border: 3px solid #ffffff80;
+  display: grid;
+  place-items: center;
+  font-size: 40px;
+}
+
+.admin-info small {
+  display: inline-block;
+  background: #ffffff25;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 9px;
+}
+
+.admin-info h1 {
+  font-size: 34px;
+  margin-bottom: 8px;
+}
+
+.admin-info p {
+  color: #dbeafe;
+  font-size: 14px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.admin-info a {
+  color: white;
+  text-decoration: none;
+}
+
+.admin-info a:hover {
+  text-decoration: underline;
+}
+
+.admin-right {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.admin-right button {
+  background: white;
+  color: #3730a3;
+}
+
+/* HEADER */
+
+header {
+  background: white;
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  box-shadow: 0 3px 15px #00000009;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.logo span {
+  color: var(--dark);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 19px;
+}
+
+nav a {
+  color: #334155;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: var(--primary);
+}
+
+/* BUTTONS */
+
+button {
+  cursor: pointer;
+  border: 0;
+  border-radius: 7px;
+  padding: 11px 16px;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+button:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+.primary {
+  background: var(--primary);
+  color: white;
+}
+
+.danger {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.secondary {
+  background: #e0e7ff;
+  color: #3730a3;
+}
+
+/* MAIN */
+
+.container {
+  max-width: 1250px;
+  margin: auto;
+  padding: 30px 25px;
+}
+
+.hero {
+  background: linear-gradient(110deg, #4338ca, #6366f1);
+  color: white;
+  padding: 35px;
+  border-radius: 15px;
+  margin-bottom: 25px;
+  box-shadow: 0 8px 25px #4338ca20;
+}
+
+.hero h2 {
+  font-size: 29px;
+  margin-bottom: 12px;
+}
+
+.hero p {
+  color: #e0e7ff;
+  line-height: 1.6;
+}
+
+/* STATS */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.card {
+  background: white;
+  padding: 24px;
+  border-radius: 13px;
+  box-shadow: 0 3px 15px #00000008;
+  border: 1px solid var(--border);
+}
+
+.card .icon {
+  font-size: 27px;
+  margin-bottom: 13px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.card h2 {
+  font-size: 31px;
+  color: var(--primary);
+  margin-top: 10px;
+}
+
+/* TABS */
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.tabs button {
+  background: white;
+  color: #334155;
+  border: 1px solid var(--border);
+  padding: 12px 18px;
+}
+
+.tabs button.active {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+/* PANELS */
+
+.section {
+  display: none;
+}
+
+.section.active {
+  display: block;
+}
+
+.panel {
+  background: white;
+  padding: 25px;
+  border-radius: 13px;
+  margin-bottom: 23px;
+  box-shadow: 0 3px 15px #00000008;
+  border: 1px solid var(--border);
+}
+
+.panel h3 {
+  margin-bottom: 20px;
+  font-size: 19px;
+}
+
+/* FORMS */
+
+.form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #dbe2ed;
+  border-radius: 8px;
+  outline: none;
+  background: white;
+  color: var(--text);
+  font-size: 14px;
+}
+
+input:focus, select:focus {
+  border-color: var(--primary);
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+/* TABLE */
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.toolbar input {
+  max-width: 300px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+}
+
+th, td {
+  padding: 15px 11px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  font-size: 13px;
+}
+
+th {
+  background: #f8fafc;
+  color: #64748b;
+}
+
+.badge {
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  background: #dcfce7;
+  color: #15803d;
+  font-weight: bold;
+}
+
+.empty {
+  text-align: center;
+  padding: 25px;
+  color: #64748b;
+}
+
+.course-item {
+  padding: 15px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+footer {
+  text-align: center;
+  color: #cbd5e1;
+  background: var(--dark);
+  padding: 30px 15px;
+  line-height: 2;
+  font-size: 13px;
+}
+
+footer strong {
+  color: #a5b4fc;
+}
+
+@media(max-width: 850px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  header {
+    justify-content: center;
+  }
+
+  nav {
+    justify-content: center;
+  }
+}
+
+@media(max-width: 600px) {
+  .admin-content {
+    justify-content: center;
+  }
+
+  .admin-left {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .admin-info h1 {
+    font-size: 27px;
+  }
+
+  .admin-info p {
+    font-size: 12px;
+  }
+
+  .admin-right {
+    justify-content: center;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .card {
+    padding: 17px;
+  }
+
+  .card h2 {
+    font-size: 25px;
+  }
+
+  .container {
+    padding: 16px;
+  }
+
+  .hero {
+    padding: 25px;
+  }
+
+  .hero h2 {
+    font-size: 23px;
+  }
+
+  .form {
+    grid-template-columns: 1fr;
+  }
+
+  .full {
+    grid-column: auto;
+  }
+
+  .panel {
+    padding: 17px;
+  }
+
+  nav {
+    gap: 13px;
+  }
+}
+
+@media print {
+  header, .tabs, .admin-right, .actions, .danger {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+  }
+
+  .section {
+    display: block !important;
+  }
+
+  .panel, .card {
+    box-shadow: none;
+  }
 }
 </style>
 </head>
+
 <body>
 
+<!-- ADMIN PROFILE BOX - FIRST SECTION -->
+
+<section class="admin-box">
+
+  <div class="admin-content">
+
+    <div class="admin-left">
+
+      <div class="admin-avatar">👨‍💻</div>
+
+      <div class="admin-info">
+
+        <small>WEBSITE ADMINISTRATOR</small>
+
+        <h1>NAVIN KUMAR</h1>
+
+        <p>🎓 B.Tech Computer Science & Engineering</p>
+
+        <p>📱 <a href="tel:+917739095779">+91 7739095779</a></p>
+
+        <p>✉️ <a href="mailto:navinkumarnavinkumar7442@gmail.com">navinkumarnavinkumar7442@gmail.com</a></p>
+
+      </div>
+
+    </div>
+
+    <div class="admin-right">
+      <button onclick="window.print()">🖨 Print Report</button>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- HEADER -->
+
 <header>
- <div>
-  <h2>🎓 EduPro</h2>
-  <p>Student Management System</p>
- </div>
- <button onclick="window.print()" class="secondary">Print Report</button>
+
+  <div class="logo">🎓 Edu<span>Pro</span></div>
+
+  <nav>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#students">Students</a>
+    <a href="#attendance">Attendance</a>
+    <a href="#courses">Courses</a>
+    <a href="#results">Results</a>
+  </nav>
+
 </header>
 
-<div class="container">
+<main class="container">
 
-<div class="hero">
- <h1>Welcome to EduPro Dashboard 👋</h1>
- <p>Manage students, attendance, courses and academic performance in one place.</p>
-</div>
+  <!-- DASHBOARD -->
 
-<div class="stats">
- <div class="card"><p>Total Students</p><h2 id="total">0</h2></div>
- <div class="card"><p>Present Today</p><h2 id="present">0</h2></div>
- <div class="card"><p>Total Courses</p><h2 id="courseCount">0</h2></div>
- <div class="card"><p>Average Marks</p><h2 id="average">0%</h2></div>
-</div>
+  <section id="dashboard">
 
-<div class="tabs">
- <button class="active" onclick="tab('students',this)">👥 Students</button>
- <button onclick="tab('attendance',this)">📋 Attendance</button>
- <button onclick="tab('courses',this)">📚 Courses</button>
- <button onclick="tab('results',this)">🏆 Results</button>
-</div>
+    <div class="hero">
+      <h2>Welcome to EduPro Dashboard 👋</h2>
+      <p>Manage students, attendance, courses and academic performance in one place.</p>
+    </div>
 
-<section class="section active" id="students">
- <div class="panel">
-  <h3>➕ Add New Student</h3>
-  <form id="studentForm" class="form">
-   <input id="name" placeholder="Student Full Name" required>
-   <input id="roll" placeholder="Roll Number" required>
-   <input id="email" type="email" placeholder="Email Address" required>
-   <input id="phone" placeholder="Phone Number">
-   <select id="course" required>
-    <option value="">Select Course</option>
-    <option>B.Tech CSE</option>
-    <option>B.Tech IT</option>
-    <option>B.Tech ECE</option>
-    <option>BCA</option>
-    <option>MCA</option>
-    <option>MBA</option>
-   </select>
-   <select id="semester">
-    <option>1st Semester</option><option>2nd Semester</option>
-    <option>3rd Semester</option><option>4th Semester</option>
-    <option>5th Semester</option><option>6th Semester</option>
-    <option>7th Semester</option><option>8th Semester</option>
-   </select>
-   <div class="full actions">
-    <button class="primary" type="submit">Add Student</button>
-    <button class="secondary" type="reset">Clear Form</button>
-   </div>
-  </form>
- </div>
+    <div class="stats">
 
- <div class="panel">
-  <div class="toolbar">
-   <h3>Student Records</h3>
-   <input id="search" placeholder="🔍 Search student..." oninput="render()">
+      <div class="card">
+        <div class="icon">👥</div>
+        <p>Total Students</p>
+        <h2 id="total">0</h2>
+      </div>
+
+      <div class="card">
+        <div class="icon">✅</div>
+        <p>Present Today</p>
+        <h2 id="present">0</h2>
+      </div>
+
+      <div class="card">
+        <div class="icon">📚</div>
+        <p>Total Courses</p>
+        <h2 id="courseCount">0</h2>
+      </div>
+
+      <div class="card">
+        <div class="icon">🏆</div>
+        <p>Average Marks</p>
+        <h2 id="average">0%</h2>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- NAVIGATION TABS -->
+
+  <div class="tabs">
+    <button class="active" onclick="tab('students',this)">👥 Students</button>
+    <button onclick="tab('attendance',this)">📋 Attendance</button>
+    <button onclick="tab('courses',this)">📚 Courses</button>
+    <button onclick="tab('results',this)">🏆 Results</button>
   </div>
-  <div class="table-wrap">
-   <table>
-    <thead><tr><th>Name</th><th>Roll No.</th><th>Email</th><th>Course</th><th>Semester</th><th>Action</th></tr></thead>
-    <tbody id="studentList"></tbody>
-   </table>
-  </div>
- </div>
-</section>
 
-<section class="section" id="attendance">
- <div class="panel">
-  <h3>📋 Attendance Management</h3>
-  <input type="date" id="attDate">
-  <div class="table-wrap" style="margin-top:20px">
-   <table>
-    <thead><tr><th>Name</th><th>Roll No.</th><th>Attendance</th></tr></thead>
-    <tbody id="attendanceList"></tbody>
-   </table>
-  </div>
- </div>
-</section>
+  <!-- STUDENTS -->
 
-<section class="section" id="courses">
- <div class="panel">
-  <h3>📚 Course Management</h3>
-  <form id="courseForm" class="form">
-   <input id="newCourse" placeholder="Course Name" required>
-   <input id="duration" placeholder="Duration (e.g. 4 Years)" required>
-   <button class="primary full">Add Course</button>
-  </form>
- </div>
- <div class="panel">
-  <h3>Available Courses</h3>
-  <div id="courseList"></div>
- </div>
-</section>
+  <section class="section active" id="students">
 
-<section class="section" id="results">
- <div class="panel">
-  <h3>🏆 Student Academic Results</h3>
-  <div class="table-wrap">
-   <table>
-    <thead><tr><th>Name</th><th>Roll No.</th><th>Marks / 100</th><th>Result</th></tr></thead>
-    <tbody id="resultList"></tbody>
-   </table>
-  </div>
- </div>
-</section>
+    <div class="panel">
 
-</div>
+      <h3>➕ Add New Student</h3>
 
-<footer>© 2026 EduPro | Student Management System | Developed with HTML, CSS & JavaScript</footer>
+      <form id="studentForm" class="form">
+
+        <input id="name" placeholder="Student Full Name" required>
+
+        <input id="roll" placeholder="Roll Number" required>
+
+        <input id="email" type="email" placeholder="Email Address" required>
+
+        <input id="phone" type="tel" placeholder="Phone Number">
+
+        <select id="course" required>
+          <option value="">Select Course</option>
+          <option>B.Tech CSE</option>
+          <option>B.Tech IT</option>
+          <option>B.Tech ECE</option>
+          <option>BCA</option>
+          <option>MCA</option>
+          <option>MBA</option>
+        </select>
+
+        <select id="semester">
+          <option>1st Semester</option>
+          <option>2nd Semester</option>
+          <option>3rd Semester</option>
+          <option>4th Semester</option>
+          <option>5th Semester</option>
+          <option>6th Semester</option>
+          <option>7th Semester</option>
+          <option>8th Semester</option>
+        </select>
+
+        <div class="full actions">
+          <button class="primary" type="submit">+ Add Student</button>
+          <button class="secondary" type="reset">Clear Form</button>
+        </div>
+
+      </form>
+
+    </div>
+
+    <div class="panel">
+
+      <div class="toolbar">
+        <h3>Student Records</h3>
+        <input id="search" placeholder="🔍 Search student..." oninput="render()">
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Roll No.</th>
+              <th>Email</th>
+              <th>Course</th>
+              <th>Semester</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="studentList"></tbody>
+        </table>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ATTENDANCE -->
+
+  <section class="section" id="attendance">
+
+    <div class="panel">
+
+      <h3>📋 Attendance Management</h3>
+
+      <input type="date" id="attDate">
+
+      <div class="table-wrap" style="margin-top:20px">
+
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Roll No.</th>
+              <th>Attendance</th>
+            </tr>
+          </thead>
+
+          <tbody id="attendanceList"></tbody>
+        </table>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- COURSES -->
+
+  <section class="section" id="courses">
+
+    <div class="panel">
+
+      <h3>📚 Course Management</h3>
+
+      <form id="courseForm" class="form">
+
+        <input id="newCourse" placeholder="Course Name" required>
+
+        <input id="duration" placeholder="Duration (e.g. 4 Years)" required>
+
+        <button class="primary full" type="submit">+ Add Course</button>
+
+      </form>
+
+    </div>
+
+    <div class="panel">
+      <h3>Available Courses</h3>
+      <div id="courseList"></div>
+    </div>
+
+  </section>
+
+  <!-- RESULTS -->
+
+  <section class="section" id="results">
+
+    <div class="panel">
+
+      <h3>🏆 Student Academic Results</h3>
+
+      <div class="table-wrap">
+
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Roll No.</th>
+              <th>Marks / 100</th>
+              <th>Result</th>
+            </tr>
+          </thead>
+
+          <tbody id="resultList"></tbody>
+        </table>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2026 EduPro | Student Management System</p>
+  <p>Designed & Developed by <strong>Navin Kumar</strong></p>
+  <p>B.Tech Computer Science & Engineering</p>
+  <p>📱 7739095779 | ✉️ navinkumarnavinkumar7442@gmail.com</p>
+  <p>Built with HTML, CSS & JavaScript</p>
+</footer>
 
 <script>
-let students=JSON.parse(localStorage.getItem("students")||"[]");
-let courses=JSON.parse(localStorage.getItem("courses")||'["B.Tech CSE","B.Tech IT","BCA","MCA"]');
-let attendance=JSON.parse(localStorage.getItem("attendance")||"{}");
-let marks=JSON.parse(localStorage.getItem("marks")||"{}");
 
-function save(){
- localStorage.setItem("students",JSON.stringify(students));
- localStorage.setItem("courses",JSON.stringify(courses));
- localStorage.setItem("attendance",JSON.stringify(attendance));
- localStorage.setItem("marks",JSON.stringify(marks));
- render();
+// DATA STORAGE
+
+function getStoredData(key, fallback) {
+  try {
+    const data = localStorage.getItem(key);
+    return data === null ? fallback : JSON.parse(data);
+  } catch (error) {
+    return fallback;
+  }
 }
 
-function tab(id,btn){
- document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));
- document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- btn.classList.add("active");
- render();
+let students = getStoredData("students", []);
+
+let courses = getStoredData("courses", [
+  "B.Tech CSE",
+  "B.Tech IT",
+  "BCA",
+  "MCA"
+]);
+
+let attendance = getStoredData("attendance", {});
+let marks = getStoredData("marks", {});
+
+// SAVE DATA
+
+function save() {
+
+  localStorage.setItem("students", JSON.stringify(students));
+  localStorage.setItem("courses", JSON.stringify(courses));
+  localStorage.setItem("attendance", JSON.stringify(attendance));
+  localStorage.setItem("marks", JSON.stringify(marks));
+
+  render();
+
 }
 
-document.getElementById("studentForm").onsubmit=function(e){
- e.preventDefault();
- let roll=document.getElementById("roll").value.trim();
- if(students.some(s=>s.roll.toLowerCase()===roll.toLowerCase())){
-  alert("This roll number already exists!");return;
- }
- students.push({
-  id:Date.now(),
-  name:document.getElementById("name").value.trim(),
-  roll:roll,
-  email:document.getElementById("email").value.trim(),
-  phone:document.getElementById("phone").value,
-  course:document.getElementById("course").value,
-  semester:document.getElementById("semester").value
- });
- save();
- this.reset();
- alert("Student added successfully!");
-};
+// TAB NAVIGATION
 
-function removeStudent(id){
- if(confirm("Are you sure you want to delete this student?")){
-  students=students.filter(s=>s.id!==id);
-  delete marks[id];
+function tab(id, btn) {
+
+  document.querySelectorAll(".section").forEach(section => {
+    section.classList.remove("active");
+  });
+
+  document.querySelectorAll(".tabs button").forEach(button => {
+    button.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+
+  btn.classList.add("active");
+
+  render();
+
+}
+
+// ADD STUDENT
+
+document.getElementById("studentForm").onsubmit = function(e) {
+
+  e.preventDefault();
+
+  let roll = document.getElementById("roll").value.trim();
+
+  if (students.some(s => s.roll.toLowerCase() === roll.toLowerCase())) {
+    alert("This roll number already exists!");
+    return;
+  }
+
+  students.push({
+
+    id: Date.now(),
+
+    name: document.getElementById("name").value.trim(),
+
+    roll: roll,
+
+    email: document.getElementById("email").value.trim(),
+
+    phone: document.getElementById("phone").value.trim(),
+
+    course: document.getElementById("course").value,
+
+    semester: document.getElementById("semester").value
+
+  });
+
   save();
- }
-}
 
-function render(){
- document.getElementById("total").innerText=students.length;
- let today=new Date().toISOString().slice(0,10);
- let count=Object.values(attendance[today]||{}).filter(x=>x==="Present").length;
- document.getElementById("present").innerText=count;
- document.getElementById("courseCount").innerText=courses.length;
- let vals=Object.values(marks);
- document.getElementById("average").innerText=vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length)+"%":"0%";
+  this.reset();
 
- let q=document.getElementById("search").value.toLowerCase();
- let filtered=students.filter(s=>(s.name+s.roll+s.email+s.course).toLowerCase().includes(q));
+  alert("Student added successfully!");
 
- document.getElementById("studentList").innerHTML=filtered.length?filtered.map(s=>`
- <tr>
- <td><b>${escapeHTML(s.name)}</b></td>
- <td>${escapeHTML(s.roll)}</td>
- <td>${escapeHTML(s.email)}</td>
- <td>${escapeHTML(s.course)}</td>
- <td>${escapeHTML(s.semester)}</td>
- <td><button class="danger" onclick="removeStudent(${s.id})">Delete</button></td>
- </tr>`).join(""):'<tr><td colspan="6" class="empty">No students found.</td></tr>';
-
- document.getElementById("attendanceList").innerHTML=students.length?students.map(s=>{
- let status=attendance[document.getElementById("attDate").value]?.[s.id]||"Not Marked";
- return `<tr><td>${escapeHTML(s.name)}</td><td>${escapeHTML(s.roll)}</td><td>
- <select onchange="markAttendance(${s.id},this.value)">
- <option ${status==="Not Marked"?"selected":""}>Not Marked</option>
- <option ${status==="Present"?"selected":""}>Present</option>
- <option ${status==="Absent"?"selected":""}>Absent</option>
- </select></td></tr>`;
- }).join(""):'<tr><td colspan="3" class="empty">Add students first.</td></tr>';
-
- document.getElementById("courseList").innerHTML=courses.map((c,i)=>`
- <p style="padding:12px;border-bottom:1px solid #eee">
- 📚 ${escapeHTML(c)}
- <button class="danger" style="float:right" onclick="removeCourse(${i})">Delete</button>
- </p>`).join("");
-
- document.getElementById("resultList").innerHTML=students.length?students.map(s=>{
- let m=marks[s.id]??0;
- return `<tr><td>${escapeHTML(s.name)}</td><td>${escapeHTML(s.roll)}</td>
- <td><input type="number" min="0" max="100" value="${m}" style="width:90px" onchange="setMarks(${s.id},this.value)"></td>
- <td><span class="badge" style="${m<40?'background:#fee2e2;color:#b91c1c':''}">${m>=40?"PASS":"FAIL"}</span></td></tr>`;
- }).join(""):'<tr><td colspan="4" class="empty">No students found.</td></tr>';
-}
-
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-
-function markAttendance(id,status){
- let date=document.getElementById("attDate").value;
- if(!attendance[date])attendance[date]={};
- if(status==="Not Marked")delete attendance[date][id];
- else attendance[date][id]=status;
- save();
-}
-
-function setMarks(id,value){
- let n=Number(value);
- if(!Number.isFinite(n)||n<0||n>100){alert("Enter marks between 0 and 100");render();return}
- marks[id]=n;
- save();
-}
-
-document.getElementById("attDate").value=new Date().toISOString().slice(0,10);
-document.getElementById("attDate").onchange=render;
-
-document.getElementById("courseForm").onsubmit=function(e){
- e.preventDefault();
- let name=document.getElementById("newCourse").value.trim();
- if(courses.some(c=>c.toLowerCase()===name.toLowerCase())){alert("Course already exists");return}
- courses.push(name);
- save();
- this.reset();
 };
 
-function removeCourse(i){
- if(confirm("Delete this course?")){courses.splice(i,1);save()}
+// DELETE STUDENT
+
+function removeStudent(id) {
+
+  if (!confirm("Are you sure you want to delete this student?")) {
+    return;
+  }
+
+  students = students.filter(s => s.id !== id);
+
+  delete marks[id];
+
+  Object.keys(attendance).forEach(date => {
+    delete attendance[date][id];
+  });
+
+  save();
+
 }
+
+// SAFE HTML
+
+function escapeHTML(value) {
+
+  return String(value).replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[c]));
+
+}
+
+// MAIN RENDER
+
+function render() {
+
+  document.getElementById("total").innerText = students.length;
+
+  let today = document.getElementById("attDate").value;
+
+  let count = Object.values(attendance[today] || {})
+    .filter(x => x === "Present").length;
+
+  document.getElementById("present").innerText = count;
+
+  document.getElementById("courseCount").innerText = courses.length;
+
+  let values = Object.values(marks);
+
+  let average = values.length
+    ? Math.round(values.reduce((a, b) => a + b, 0) / values.length)
+    : 0;
+
+  document.getElementById("average").innerText = average + "%";
+
+  // STUDENT TABLE
+
+  let q = document.getElementById("search").value.toLowerCase();
+
+  let filtered = students.filter(s =>
+    (s.name + s.roll + s.email + s.course)
+      .toLowerCase()
+      .includes(q)
+  );
+
+  document.getElementById("studentList").innerHTML =
+    filtered.length
+      ? filtered.map(s => `
+        <tr>
+          <td><b>${escapeHTML(s.name)}</b></td>
+          <td>${escapeHTML(s.roll)}</td>
+          <td>${escapeHTML(s.email)}</td>
+          <td>${escapeHTML(s.course)}</td>
+          <td>${escapeHTML(s.semester)}</td>
+          <td>
+            <button class="danger" onclick="removeStudent(${s.id})">
+              Delete
+            </button>
+          </td>
+        </tr>
+      `).join("")
+      : '<tr><td colspan="6" class="empty">No students found.</td></tr>';
+
+  // ATTENDANCE TABLE
+
+  document.getElementById("attendanceList").innerHTML =
+    students.length
+      ? students.map(s => {
+
+        let status = attendance[today]?.[s.id] || "Not Marked";
+
+        return `
+          <tr>
+            <td>${escapeHTML(s.name)}</td>
+            <td>${escapeHTML(s.roll)}</td>
+            <td>
+              <select onchange="markAttendance(${s.id},this.value)">
+                <option ${status === "Not Marked" ? "selected" : ""}>Not Marked</option>
+                <option ${status === "Present" ? "selected" : ""}>Present</option>
+                <option ${status === "Absent" ? "selected" : ""}>Absent</option>
+              </select>
+            </td>
+          </tr>
+        `;
+
+      }).join("")
+      : '<tr><td colspan="3" class="empty">Add students first.</td></tr>';
+
+  // COURSE LIST
+
+  document.getElementById("courseList").innerHTML =
+    courses.length
+      ? courses.map((c, i) => `
+        <div class="course-item">
+          <span>📚 ${escapeHTML(c)}</span>
+          <button class="danger" onclick="removeCourse(${i})">Delete</button>
+        </div>
+      `).join("")
+      : '<p class="empty">No courses available.</p>';
+
+  // RESULTS TABLE
+
+  document.getElementById("resultList").innerHTML =
+    students.length
+      ? students.map(s => {
+
+        let m = marks[s.id] ?? 0;
+
+        return `
+          <tr>
+            <td>${escapeHTML(s.name)}</td>
+            <td>${escapeHTML(s.roll)}</td>
+            <td>
+              <input
+                type="number"
+                min="0"
+                max="100"
+                value="${m}"
+                style="width:90px"
+                onchange="setMarks(${s.id},this.value)"
+              >
+            </td>
+            <td>
+              <span class="badge"
+                style="${m < 40 ? 'background:#fee2e2;color:#b91c1c' : ''}">
+                ${m >= 40 ? "PASS" : "FAIL"}
+              </span>
+            </td>
+          </tr>
+        `;
+
+      }).join("")
+      : '<tr><td colspan="4" class="empty">No students found.</td></tr>';
+
+}
+
+// MARK ATTENDANCE
+
+function markAttendance(id, status) {
+
+  let date = document.getElementById("attDate").value;
+
+  if (!attendance[date]) {
+    attendance[date] = {};
+  }
+
+  if (status === "Not Marked") {
+    delete attendance[date][id];
+  } else {
+    attendance[date][id] = status;
+  }
+
+  save();
+
+}
+
+// UPDATE MARKS
+
+function setMarks(id, value) {
+
+  if (value.trim() === "") {
+    alert("Please enter marks.");
+    render();
+    return;
+  }
+
+  let n = Number(value);
+
+  if (!Number.isFinite(n) || n < 0 || n > 100) {
+    alert("Enter marks between 0 and 100.");
+    render();
+    return;
+  }
+
+  marks[id] = n;
+
+  save();
+
+}
+
+// DATE
+
+document.getElementById("attDate").value =
+  new Date().toLocaleDateString("en-CA");
+
+document.getElementById("attDate").onchange = render;
+
+// ADD COURSE
+
+document.getElementById("courseForm").onsubmit = function(e) {
+
+  e.preventDefault();
+
+  let name = document.getElementById("newCourse").value.trim();
+
+  if (courses.some(c => c.toLowerCase() === name.toLowerCase())) {
+    alert("Course already exists!");
+    return;
+  }
+
+  courses.push(name);
+
+  save();
+
+  this.reset();
+
+  alert("Course added successfully!");
+
+};
+
+// DELETE COURSE
+
+function removeCourse(i) {
+
+  if (!confirm("Delete this course?")) {
+    return;
+  }
+
+  courses.splice(i, 1);
+
+  save();
+
+}
+
+// INITIAL LOAD
+
 render();
+
 </script>
+
 </body>
 </html>
