@@ -450,7 +450,6 @@ footer a {
 
 <section class="admin-box">
   <div class="admin-content">
-
     <div class="admin-left">
       <div class="admin-avatar">👨‍💻</div>
 
@@ -466,7 +465,6 @@ footer a {
     <div class="admin-right">
       <button onclick="window.print()">🖨 Print Report</button>
     </div>
-
   </div>
 </section>
 
@@ -564,8 +562,12 @@ footer a {
         </select>
 
         <div class="full actions">
-          <button class="primary" type="submit">+ Add Student</button>
-          <button class="secondary" type="reset">Clear Form</button>
+          <button class="primary" type="submit" id="submitStudent">
+            + Add Student
+          </button>
+          <button class="secondary" type="reset" onclick="cancelEdit()">
+            Clear Form
+          </button>
         </div>
       </form>
     </div>
@@ -692,8 +694,6 @@ let oldCourses = getStoredData("courses", [
   "MCA"
 ]);
 
-// Old course strings are converted into objects.
-// Existing saved course data is preserved.
 let courses = oldCourses.map(course => {
   if (typeof course === "string") {
     return { name: course, duration: "Not specified" };
@@ -743,32 +743,88 @@ function tab(id, btn) {
   render();
 }
 
-/* ADD STUDENT */
+/* ADD / EDIT STUDENT */
+
+let editingStudentId = null;
 
 document.getElementById("studentForm").onsubmit = function(e) {
   e.preventDefault();
 
   let roll = document.getElementById("roll").value.trim();
 
-  if (students.some(s => String(s.roll).toLowerCase() === roll.toLowerCase())) {
+  if (students.some(s =>
+    String(s.roll).toLowerCase() === roll.toLowerCase() &&
+    s.id !== editingStudentId
+  )) {
     alert("This roll number already exists!");
     return;
   }
 
-  students.push({
-    id: Date.now(),
+  const studentData = {
     name: document.getElementById("name").value.trim(),
     roll: roll,
     email: document.getElementById("email").value.trim(),
     phone: document.getElementById("phone").value.trim(),
     course: document.getElementById("course").value,
     semester: document.getElementById("semester").value
-  });
+  };
+
+  if (editingStudentId !== null) {
+    const index = students.findIndex(s => s.id === editingStudentId);
+
+    if (index !== -1) {
+      students[index] = {
+        ...students[index],
+        ...studentData
+      };
+    }
+
+    alert("Student updated successfully!");
+  } else {
+    students.push({
+      id: Date.now(),
+      ...studentData
+    });
+
+    alert("Student added successfully!");
+  }
+
+  editingStudentId = null;
+  document.getElementById("submitStudent").innerText = "+ Add Student";
 
   save();
   this.reset();
-  alert("Student added successfully!");
 };
+
+/* EDIT STUDENT */
+
+function editStudent(id) {
+  const student = students.find(s => s.id === id);
+
+  if (!student) return;
+
+  editingStudentId = id;
+
+  document.getElementById("name").value = student.name;
+  document.getElementById("roll").value = student.roll;
+  document.getElementById("email").value = student.email;
+  document.getElementById("phone").value = student.phone;
+  document.getElementById("course").value = student.course;
+  document.getElementById("semester").value = student.semester;
+
+  document.getElementById("submitStudent").innerText = "Update Student";
+
+  document.getElementById("studentForm").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+/* CANCEL EDIT */
+
+function cancelEdit() {
+  editingStudentId = null;
+  document.getElementById("submitStudent").innerText = "+ Add Student";
+}
 
 /* DELETE STUDENT */
 
@@ -781,6 +837,11 @@ function removeStudent(id) {
   Object.keys(attendance).forEach(date => {
     if (attendance[date]) delete attendance[date][id];
   });
+
+  if (editingStudentId === id) {
+    cancelEdit();
+    document.getElementById("studentForm").reset();
+  }
 
   save();
 }
@@ -825,6 +886,9 @@ function render() {
           <td>${escapeHTML(s.course)}</td>
           <td>${escapeHTML(s.semester)}</td>
           <td>
+            <button class="secondary" onclick="editStudent(${s.id})">
+              Edit
+            </button>
             <button class="danger" onclick="removeStudent(${s.id})">
               Delete
             </button>
