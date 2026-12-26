@@ -7,26 +7,24 @@
 
 <style>
 :root {
-  --primary: #4338ca;
-  --secondary: #6366f1;
+  --primary: #4f46e5;
+  --secondary: #7c3aed;
   --dark: #172554;
-  --text: #172033;
+  --text: #1e293b;
   --muted: #64748b;
-  --bg: #f1f5f9;
+  --bg: #f5f7ff;
   --white: #ffffff;
   --border: #e2e8f0;
 }
 
 * {
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
   font-family: Arial, sans-serif;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   background: var(--bg);
@@ -36,9 +34,9 @@ body {
 /* ADMIN PROFILE */
 
 .admin-box {
-  background: linear-gradient(120deg, #172554, #3730a3, #6366f1);
+  background: linear-gradient(120deg, #111827, #312e81, #6366f1);
   color: white;
-  padding: 30px 7%;
+  padding: 35px 7%;
 }
 
 .admin-content {
@@ -47,47 +45,50 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 22px;
+  gap: 25px;
   flex-wrap: wrap;
 }
 
 .admin-left {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 22px;
 }
 
 .admin-avatar {
-  width: 85px;
-  height: 85px;
+  width: 100px;
+  height: 100px;
+  min-width: 100px;
   border-radius: 50%;
-  background: #ffffff25;
-  border: 3px solid #ffffff80;
   display: grid;
   place-items: center;
-  font-size: 40px;
+  font-size: 48px;
+  background: #ffffff20;
+  border: 3px solid #ffffff90;
+  box-shadow: 0 8px 25px #00000025;
 }
 
 .admin-info small {
   display: inline-block;
-  background: #ffffff25;
-  padding: 6px 12px;
-  border-radius: 20px;
+  background: #ffffff20;
+  padding: 7px 14px;
+  border-radius: 30px;
+  letter-spacing: 1.5px;
   font-size: 11px;
   font-weight: bold;
-  letter-spacing: 1px;
-  margin-bottom: 9px;
+  margin-bottom: 10px;
 }
 
 .admin-info h1 {
-  font-size: 34px;
-  margin-bottom: 8px;
+  font-size: 38px;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
 }
 
 .admin-info p {
-  color: #dbeafe;
+  color: #e0e7ff;
   font-size: 14px;
-  line-height: 1.8;
+  line-height: 1.9;
   overflow-wrap: anywhere;
 }
 
@@ -96,19 +97,12 @@ body {
   text-decoration: none;
 }
 
-.admin-info a:hover {
-  text-decoration: underline;
-}
-
-.admin-right {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
+.admin-info a:hover { text-decoration: underline; }
 
 .admin-right button {
   background: white;
   color: #3730a3;
+  padding: 13px 20px;
 }
 
 /* HEADER */
@@ -119,51 +113,47 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 15px;
   flex-wrap: wrap;
-  box-shadow: 0 3px 15px #00000009;
+  gap: 15px;
+  box-shadow: 0 4px 15px #00000008;
 }
 
 .logo {
-  font-size: 25px;
-  font-weight: 800;
+  font-size: 27px;
+  font-weight: 900;
   color: var(--primary);
 }
 
-.logo span {
-  color: var(--dark);
-}
+.logo span { color: var(--dark); }
 
 nav {
   display: flex;
+  gap: 20px;
   flex-wrap: wrap;
-  gap: 19px;
 }
 
 nav a {
-  color: #334155;
   text-decoration: none;
+  color: #334155;
   font-size: 14px;
   font-weight: bold;
 }
 
-nav a:hover {
-  color: var(--primary);
-}
+nav a:hover { color: var(--primary); }
 
 /* BUTTONS */
 
 button {
   cursor: pointer;
-  border: 0;
-  border-radius: 7px;
+  border: none;
+  border-radius: 8px;
   padding: 11px 16px;
   font-weight: bold;
   transition: 0.2s;
 }
 
 button:hover {
-  opacity: 0.88;
+  opacity: .88;
   transform: translateY(-1px);
 }
 
@@ -172,14 +162,14 @@ button:hover {
   color: white;
 }
 
-.danger {
-  background: #fee2e2;
-  color: #b91c1c;
-}
-
 .secondary {
   background: #e0e7ff;
   color: #3730a3;
+}
+
+.danger {
+  background: #fee2e2;
+  color: #b91c1c;
 }
 
 /* MAIN */
@@ -191,22 +181,22 @@ button:hover {
 }
 
 .hero {
-  background: linear-gradient(110deg, #4338ca, #6366f1);
+  background: linear-gradient(110deg, #4338ca, #7c3aed);
   color: white;
-  padding: 35px;
-  border-radius: 15px;
+  padding: 38px;
+  border-radius: 17px;
   margin-bottom: 25px;
-  box-shadow: 0 8px 25px #4338ca20;
+  box-shadow: 0 10px 30px #4338ca20;
 }
 
 .hero h2 {
-  font-size: 29px;
+  font-size: 30px;
   margin-bottom: 12px;
 }
 
 .hero p {
   color: #e0e7ff;
-  line-height: 1.6;
+  line-height: 1.7;
 }
 
 /* STATS */
@@ -215,19 +205,19 @@ button:hover {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 18px;
-  margin-bottom: 25px;
+  margin-bottom: 28px;
 }
 
 .card {
   background: white;
   padding: 24px;
-  border-radius: 13px;
-  box-shadow: 0 3px 15px #00000008;
+  border-radius: 14px;
   border: 1px solid var(--border);
+  box-shadow: 0 4px 15px #00000006;
 }
 
 .card .icon {
-  font-size: 27px;
+  font-size: 29px;
   margin-bottom: 13px;
 }
 
@@ -237,7 +227,7 @@ button:hover {
 }
 
 .card h2 {
-  font-size: 31px;
+  font-size: 32px;
   color: var(--primary);
   margin-top: 10px;
 }
@@ -255,7 +245,7 @@ button:hover {
   background: white;
   color: #334155;
   border: 1px solid var(--border);
-  padding: 12px 18px;
+  padding: 13px 18px;
 }
 
 .tabs button.active {
@@ -264,28 +254,24 @@ button:hover {
   border-color: var(--primary);
 }
 
-/* PANELS */
+/* SECTIONS */
 
-.section {
-  display: none;
-}
+.section { display: none; }
 
-.section.active {
-  display: block;
-}
+.section.active { display: block; }
 
 .panel {
   background: white;
   padding: 25px;
-  border-radius: 13px;
+  border-radius: 14px;
   margin-bottom: 23px;
-  box-shadow: 0 3px 15px #00000008;
   border: 1px solid var(--border);
+  box-shadow: 0 4px 15px #00000006;
 }
 
 .panel h3 {
-  margin-bottom: 20px;
   font-size: 19px;
+  margin-bottom: 20px;
 }
 
 /* FORMS */
@@ -309,37 +295,32 @@ input, select {
 
 input:focus, select:focus {
   border-color: var(--primary);
+  box-shadow: 0 0 0 3px #4f46e515;
 }
 
-.full {
-  grid-column: 1 / -1;
-}
+.full { grid-column: 1 / -1; }
 
 .actions {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
-  margin-top: 8px;
+  margin-top: 5px;
 }
 
-/* TABLE */
+/* TABLES */
 
 .toolbar {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 15px;
   flex-wrap: wrap;
-  align-items: center;
   margin-bottom: 18px;
 }
 
-.toolbar input {
-  max-width: 300px;
-}
+.toolbar input { max-width: 320px; }
 
-.table-wrap {
-  overflow-x: auto;
-}
+.table-wrap { overflow-x: auto; }
 
 table {
   width: 100%;
@@ -360,7 +341,8 @@ th {
 }
 
 .badge {
-  padding: 6px 10px;
+  display: inline-block;
+  padding: 6px 11px;
   border-radius: 20px;
   font-size: 11px;
   background: #dcfce7;
@@ -368,111 +350,86 @@ th {
   font-weight: bold;
 }
 
+.fail {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
 .empty {
   text-align: center;
   padding: 25px;
-  color: #64748b;
+  color: var(--muted);
 }
 
 .course-item {
-  padding: 15px;
+  padding: 17px;
   border-bottom: 1px solid var(--border);
   display: flex;
   justify-content: space-between;
-  gap: 10px;
   align-items: center;
+  gap: 12px;
   flex-wrap: wrap;
 }
+
+.course-item strong {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.course-item small { color: var(--muted); }
 
 footer {
   text-align: center;
   color: #cbd5e1;
-  background: var(--dark);
-  padding: 30px 15px;
+  background: #172554;
+  padding: 32px 15px;
   line-height: 2;
   font-size: 13px;
 }
 
-footer strong {
-  color: #a5b4fc;
+footer strong { color: #a5b4fc; }
+
+footer a {
+  color: white;
+  text-decoration: none;
 }
 
+/* RESPONSIVE */
+
 @media(max-width: 850px) {
-  .stats {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  header {
-    justify-content: center;
-  }
-
-  nav {
-    justify-content: center;
-  }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  header { justify-content: center; }
+  nav { justify-content: center; }
 }
 
 @media(max-width: 600px) {
-  .admin-content {
-    justify-content: center;
-  }
-
+  .admin-content { justify-content: center; }
   .admin-left {
     flex-direction: column;
     text-align: center;
   }
 
-  .admin-info h1 {
-    font-size: 27px;
-  }
-
-  .admin-info p {
-    font-size: 12px;
-  }
-
-  .admin-right {
-    justify-content: center;
-  }
+  .admin-info h1 { font-size: 29px; }
+  .admin-info p { font-size: 12px; }
+  .admin-right { margin: auto; }
 
   .stats {
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
   }
 
-  .card {
-    padding: 17px;
-  }
+  .card { padding: 16px; }
+  .card h2 { font-size: 25px; }
 
-  .card h2 {
-    font-size: 25px;
-  }
+  .container { padding: 16px; }
+  .hero { padding: 25px; }
+  .hero h2 { font-size: 23px; }
 
-  .container {
-    padding: 16px;
-  }
+  .form { grid-template-columns: 1fr; }
+  .full { grid-column: auto; }
+  .panel { padding: 17px; }
 
-  .hero {
-    padding: 25px;
-  }
-
-  .hero h2 {
-    font-size: 23px;
-  }
-
-  .form {
-    grid-template-columns: 1fr;
-  }
-
-  .full {
-    grid-column: auto;
-  }
-
-  .panel {
-    padding: 17px;
-  }
-
-  nav {
-    gap: 13px;
-  }
+  nav { gap: 13px; justify-content: center; }
 }
 
 @media print {
@@ -480,47 +437,30 @@ footer strong {
     display: none !important;
   }
 
-  body {
-    background: white;
-  }
-
-  .section {
-    display: block !important;
-  }
-
-  .panel, .card {
-    box-shadow: none;
-  }
+  body { background: white; }
+  .section { display: block !important; }
+  .panel, .card { box-shadow: none; }
 }
 </style>
 </head>
 
 <body>
 
-<!-- ADMIN PROFILE BOX - FIRST SECTION -->
+<!-- ADMIN PROFILE -->
 
 <section class="admin-box">
-
   <div class="admin-content">
 
     <div class="admin-left">
-
       <div class="admin-avatar">👨‍💻</div>
 
       <div class="admin-info">
-
         <small>WEBSITE ADMINISTRATOR</small>
-
         <h1>NAVIN KUMAR</h1>
-
         <p>🎓 B.Tech Computer Science & Engineering</p>
-
         <p>📱 <a href="tel:+917739095779">+91 7739095779</a></p>
-
         <p>✉️ <a href="mailto:navinkumarnavinkumar7442@gmail.com">navinkumarnavinkumar7442@gmail.com</a></p>
-
       </div>
-
     </div>
 
     <div class="admin-right">
@@ -528,13 +468,11 @@ footer strong {
     </div>
 
   </div>
-
 </section>
 
 <!-- HEADER -->
 
 <header>
-
   <div class="logo">🎓 Edu<span>Pro</span></div>
 
   <nav>
@@ -544,7 +482,6 @@ footer strong {
     <a href="#courses">Courses</a>
     <a href="#results">Results</a>
   </nav>
-
 </header>
 
 <main class="container">
@@ -552,14 +489,12 @@ footer strong {
   <!-- DASHBOARD -->
 
   <section id="dashboard">
-
     <div class="hero">
       <h2>Welcome to EduPro Dashboard 👋</h2>
       <p>Manage students, attendance, courses and academic performance in one place.</p>
     </div>
 
     <div class="stats">
-
       <div class="card">
         <div class="icon">👥</div>
         <p>Total Students</p>
@@ -583,12 +518,10 @@ footer strong {
         <p>Average Marks</p>
         <h2 id="average">0%</h2>
       </div>
-
     </div>
-
   </section>
 
-  <!-- NAVIGATION TABS -->
+  <!-- TABS -->
 
   <div class="tabs">
     <button class="active" onclick="tab('students',this)">👥 Students</button>
@@ -600,19 +533,13 @@ footer strong {
   <!-- STUDENTS -->
 
   <section class="section active" id="students">
-
     <div class="panel">
-
       <h3>➕ Add New Student</h3>
 
       <form id="studentForm" class="form">
-
         <input id="name" placeholder="Student Full Name" required>
-
         <input id="roll" placeholder="Roll Number" required>
-
         <input id="email" type="email" placeholder="Email Address" required>
-
         <input id="phone" type="tel" placeholder="Phone Number">
 
         <select id="course" required>
@@ -640,13 +567,10 @@ footer strong {
           <button class="primary" type="submit">+ Add Student</button>
           <button class="secondary" type="reset">Clear Form</button>
         </div>
-
       </form>
-
     </div>
 
     <div class="panel">
-
       <div class="toolbar">
         <h3>Student Records</h3>
         <input id="search" placeholder="🔍 Search student..." oninput="render()">
@@ -667,23 +591,17 @@ footer strong {
           <tbody id="studentList"></tbody>
         </table>
       </div>
-
     </div>
-
   </section>
 
   <!-- ATTENDANCE -->
 
   <section class="section" id="attendance">
-
     <div class="panel">
-
       <h3>📋 Attendance Management</h3>
-
       <input type="date" id="attDate">
 
       <div class="table-wrap" style="margin-top:20px">
-
         <table>
           <thead>
             <tr>
@@ -692,53 +610,38 @@ footer strong {
               <th>Attendance</th>
             </tr>
           </thead>
-
           <tbody id="attendanceList"></tbody>
         </table>
-
       </div>
-
     </div>
-
   </section>
 
   <!-- COURSES -->
 
   <section class="section" id="courses">
-
     <div class="panel">
-
       <h3>📚 Course Management</h3>
 
       <form id="courseForm" class="form">
-
         <input id="newCourse" placeholder="Course Name" required>
-
         <input id="duration" placeholder="Duration (e.g. 4 Years)" required>
-
         <button class="primary full" type="submit">+ Add Course</button>
-
       </form>
-
     </div>
 
     <div class="panel">
       <h3>Available Courses</h3>
       <div id="courseList"></div>
     </div>
-
   </section>
 
   <!-- RESULTS -->
 
   <section class="section" id="results">
-
     <div class="panel">
-
       <h3>🏆 Student Academic Results</h3>
 
       <div class="table-wrap">
-
         <table>
           <thead>
             <tr>
@@ -748,29 +651,28 @@ footer strong {
               <th>Result</th>
             </tr>
           </thead>
-
           <tbody id="resultList"></tbody>
         </table>
-
       </div>
-
     </div>
-
   </section>
 
 </main>
 
+<!-- FOOTER -->
+
 <footer>
   <p>© 2026 EduPro | Student Management System</p>
-  <p>Designed & Developed by <strong>Navin Kumar</strong></p>
+  <p>Designed & Developed by <strong>NAVIN KUMAR</strong></p>
   <p>B.Tech Computer Science & Engineering</p>
-  <p>📱 7739095779 | ✉️ navinkumarnavinkumar7442@gmail.com</p>
+  <p>📱 <a href="tel:+917739095779">7739095779</a></p>
+  <p>✉️ <a href="mailto:navinkumarnavinkumar7442@gmail.com">navinkumarnavinkumar7442@gmail.com</a></p>
   <p>Built with HTML, CSS & JavaScript</p>
 </footer>
 
 <script>
 
-// DATA STORAGE
+/* STORAGE */
 
 function getStoredData(key, fallback) {
   try {
@@ -783,33 +685,50 @@ function getStoredData(key, fallback) {
 
 let students = getStoredData("students", []);
 
-let courses = getStoredData("courses", [
+let oldCourses = getStoredData("courses", [
   "B.Tech CSE",
   "B.Tech IT",
   "BCA",
   "MCA"
 ]);
 
+// Old course strings are converted into objects.
+// Existing saved course data is preserved.
+let courses = oldCourses.map(course => {
+  if (typeof course === "string") {
+    return { name: course, duration: "Not specified" };
+  }
+  return course;
+});
+
 let attendance = getStoredData("attendance", {});
 let marks = getStoredData("marks", {});
 
-// SAVE DATA
+/* SAVE DATA */
 
 function save() {
-
   localStorage.setItem("students", JSON.stringify(students));
   localStorage.setItem("courses", JSON.stringify(courses));
   localStorage.setItem("attendance", JSON.stringify(attendance));
   localStorage.setItem("marks", JSON.stringify(marks));
-
   render();
-
 }
 
-// TAB NAVIGATION
+/* SAFE HTML */
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[c]));
+}
+
+/* TAB NAVIGATION */
 
 function tab(id, btn) {
-
   document.querySelectorAll(".section").forEach(section => {
     section.classList.remove("active");
   });
@@ -819,117 +738,81 @@ function tab(id, btn) {
   });
 
   document.getElementById(id).classList.add("active");
-
   btn.classList.add("active");
 
   render();
-
 }
 
-// ADD STUDENT
+/* ADD STUDENT */
 
 document.getElementById("studentForm").onsubmit = function(e) {
-
   e.preventDefault();
 
   let roll = document.getElementById("roll").value.trim();
 
-  if (students.some(s => s.roll.toLowerCase() === roll.toLowerCase())) {
+  if (students.some(s => String(s.roll).toLowerCase() === roll.toLowerCase())) {
     alert("This roll number already exists!");
     return;
   }
 
   students.push({
-
     id: Date.now(),
-
     name: document.getElementById("name").value.trim(),
-
     roll: roll,
-
     email: document.getElementById("email").value.trim(),
-
     phone: document.getElementById("phone").value.trim(),
-
     course: document.getElementById("course").value,
-
     semester: document.getElementById("semester").value
-
   });
 
   save();
-
   this.reset();
-
   alert("Student added successfully!");
-
 };
 
-// DELETE STUDENT
+/* DELETE STUDENT */
 
 function removeStudent(id) {
-
-  if (!confirm("Are you sure you want to delete this student?")) {
-    return;
-  }
+  if (!confirm("Are you sure you want to delete this student?")) return;
 
   students = students.filter(s => s.id !== id);
-
   delete marks[id];
 
   Object.keys(attendance).forEach(date => {
-    delete attendance[date][id];
+    if (attendance[date]) delete attendance[date][id];
   });
 
   save();
-
 }
 
-// SAFE HTML
-
-function escapeHTML(value) {
-
-  return String(value).replace(/[&<>"']/g, c => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  }[c]));
-
-}
-
-// MAIN RENDER
+/* MAIN RENDER */
 
 function render() {
+  const today = document.getElementById("attDate").value;
 
   document.getElementById("total").innerText = students.length;
 
-  let today = document.getElementById("attDate").value;
+  const presentCount = Object.values(attendance[today] || {})
+    .filter(status => status === "Present").length;
 
-  let count = Object.values(attendance[today] || {})
-    .filter(x => x === "Present").length;
-
-  document.getElementById("present").innerText = count;
-
+  document.getElementById("present").innerText = presentCount;
   document.getElementById("courseCount").innerText = courses.length;
 
-  let values = Object.values(marks);
+  const values = Object.values(marks).map(Number);
 
-  let average = values.length
+  const average = values.length
     ? Math.round(values.reduce((a, b) => a + b, 0) / values.length)
     : 0;
 
   document.getElementById("average").innerText = average + "%";
 
-  // STUDENT TABLE
+  /* STUDENT TABLE */
 
-  let q = document.getElementById("search").value.toLowerCase();
+  const q = document.getElementById("search").value.toLowerCase();
 
-  let filtered = students.filter(s =>
-    (s.name + s.roll + s.email + s.course)
-      .toLowerCase()
-      .includes(q)
+  const filtered = students.filter(s =>
+    (s.name + s.roll + s.email + s.course + s.semester)
+      .toLowerCase().includes(q)
   );
 
   document.getElementById("studentList").innerHTML =
@@ -950,88 +833,82 @@ function render() {
       `).join("")
       : '<tr><td colspan="6" class="empty">No students found.</td></tr>';
 
-  // ATTENDANCE TABLE
+  /* ATTENDANCE TABLE */
 
   document.getElementById("attendanceList").innerHTML =
     students.length
       ? students.map(s => {
+          const status = attendance[today]?.[s.id] || "Not Marked";
 
-        let status = attendance[today]?.[s.id] || "Not Marked";
-
-        return `
-          <tr>
-            <td>${escapeHTML(s.name)}</td>
-            <td>${escapeHTML(s.roll)}</td>
-            <td>
-              <select onchange="markAttendance(${s.id},this.value)">
-                <option ${status === "Not Marked" ? "selected" : ""}>Not Marked</option>
-                <option ${status === "Present" ? "selected" : ""}>Present</option>
-                <option ${status === "Absent" ? "selected" : ""}>Absent</option>
-              </select>
-            </td>
-          </tr>
-        `;
-
-      }).join("")
+          return `
+            <tr>
+              <td>${escapeHTML(s.name)}</td>
+              <td>${escapeHTML(s.roll)}</td>
+              <td>
+                <select onchange="markAttendance(${s.id},this.value)">
+                  <option value="Not Marked" ${status === "Not Marked" ? "selected" : ""}>Not Marked</option>
+                  <option value="Present" ${status === "Present" ? "selected" : ""}>Present</option>
+                  <option value="Absent" ${status === "Absent" ? "selected" : ""}>Absent</option>
+                </select>
+              </td>
+            </tr>
+          `;
+        }).join("")
       : '<tr><td colspan="3" class="empty">Add students first.</td></tr>';
 
-  // COURSE LIST
+  /* COURSE LIST */
 
   document.getElementById("courseList").innerHTML =
     courses.length
       ? courses.map((c, i) => `
         <div class="course-item">
-          <span>📚 ${escapeHTML(c)}</span>
+          <div>
+            <strong>📚 ${escapeHTML(c.name)}</strong>
+            <small>Duration: ${escapeHTML(c.duration)}</small>
+          </div>
           <button class="danger" onclick="removeCourse(${i})">Delete</button>
         </div>
       `).join("")
       : '<p class="empty">No courses available.</p>';
 
-  // RESULTS TABLE
+  /* RESULTS TABLE */
 
   document.getElementById("resultList").innerHTML =
     students.length
       ? students.map(s => {
+          const m = Number(marks[s.id] ?? 0);
 
-        let m = marks[s.id] ?? 0;
-
-        return `
-          <tr>
-            <td>${escapeHTML(s.name)}</td>
-            <td>${escapeHTML(s.roll)}</td>
-            <td>
-              <input
-                type="number"
-                min="0"
-                max="100"
-                value="${m}"
-                style="width:90px"
-                onchange="setMarks(${s.id},this.value)"
-              >
-            </td>
-            <td>
-              <span class="badge"
-                style="${m < 40 ? 'background:#fee2e2;color:#b91c1c' : ''}">
-                ${m >= 40 ? "PASS" : "FAIL"}
-              </span>
-            </td>
-          </tr>
-        `;
-
-      }).join("")
+          return `
+            <tr>
+              <td><b>${escapeHTML(s.name)}</b></td>
+              <td>${escapeHTML(s.roll)}</td>
+              <td>
+                <input
+                  type="number"
+                  min="0"
+                  max="100"
+                  value="${m}"
+                  style="width:90px"
+                  onchange="setMarks(${s.id},this.value)"
+                >
+              </td>
+              <td>
+                <span class="badge ${m < 40 ? "fail" : ""}">
+                  ${m >= 40 ? "PASS" : "FAIL"}
+                </span>
+              </td>
+            </tr>
+          `;
+        }).join("")
       : '<tr><td colspan="4" class="empty">No students found.</td></tr>';
-
 }
 
-// MARK ATTENDANCE
+/* ATTENDANCE */
 
 function markAttendance(id, status) {
+  const date = document.getElementById("attDate").value;
 
-  let date = document.getElementById("attDate").value;
-
-  if (!attendance[date]) {
-    attendance[date] = {};
-  }
+  if (!attendance[date]) attendance[date] = {};
 
   if (status === "Not Marked") {
     delete attendance[date][id];
@@ -1040,20 +917,18 @@ function markAttendance(id, status) {
   }
 
   save();
-
 }
 
-// UPDATE MARKS
+/* MARKS */
 
 function setMarks(id, value) {
-
   if (value.trim() === "") {
     alert("Please enter marks.");
     render();
     return;
   }
 
-  let n = Number(value);
+  const n = Number(value);
 
   if (!Number.isFinite(n) || n < 0 || n > 100) {
     alert("Enter marks between 0 and 100.");
@@ -1062,60 +937,55 @@ function setMarks(id, value) {
   }
 
   marks[id] = n;
-
   save();
-
 }
 
-// DATE
+/* DATE */
 
-document.getElementById("attDate").value =
-  new Date().toLocaleDateString("en-CA");
+function getLocalDate() {
+  const d = new Date();
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
 
+document.getElementById("attDate").value = getLocalDate();
 document.getElementById("attDate").onchange = render;
 
-// ADD COURSE
+/* ADD COURSE */
 
 document.getElementById("courseForm").onsubmit = function(e) {
-
   e.preventDefault();
 
-  let name = document.getElementById("newCourse").value.trim();
+  const name = document.getElementById("newCourse").value.trim();
+  const duration = document.getElementById("duration").value.trim();
 
-  if (courses.some(c => c.toLowerCase() === name.toLowerCase())) {
+  if (courses.some(c => c.name.toLowerCase() === name.toLowerCase())) {
     alert("Course already exists!");
     return;
   }
 
-  courses.push(name);
+  courses.push({ name, duration });
 
   save();
-
   this.reset();
-
   alert("Course added successfully!");
-
 };
 
-// DELETE COURSE
+/* DELETE COURSE */
 
 function removeCourse(i) {
-
-  if (!confirm("Delete this course?")) {
-    return;
-  }
+  if (!confirm("Delete this course?")) return;
 
   courses.splice(i, 1);
-
   save();
-
 }
 
-// INITIAL LOAD
+/* INITIAL LOAD */
 
-render();
+save();
 
 </script>
-
 </body>
 </html>
